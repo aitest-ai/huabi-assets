@@ -711,15 +711,15 @@ function emit(x,t,w,h,J,[sh,mode,cols,n=12,size=1]){const[tx,ty]=J.top,[fx,fy]=J
   else{const q=t*1.8+i*T2/n;px=fx+C(q)*w*.56;py=fy+S(q)*h*.28}
   x.save();x.globalAlpha=mx(0,mn(1,al));x.translate(px,py);if(mode==='burst'||sh==='conf')x.rotate(t*4+i);shape[sh](x,r,c,i);x.restore()}}
 /* 臉 */
-function face(x,t,J,w,mood,sz){const[fx,fy]=J.face,d=w*.11*sz,r=w*.055*sz,blink=frac(t*.35)>.94;
- for(const k of[-1,1]){const ex=fx+k*d;
+function face(x,t,J,w,mood,sz,eyes){const E=eyes===1?[0]:eyes===3?[-1.7,0,1.7]:[-1,1],big=eyes===1?1.9:1;const[fx,fy]=J.face,d=w*.11*sz,r=w*.055*sz*big,blink=frac(t*.35)>.94;
+ for(const k of E){const ex=fx+k*d;
   if(mood==='sleep'||blink&&mood!=='wow'&&mood!=='love'&&mood!=='dizzy'){line(x,[[ex-r,fy],[ex,fy+r*.5],[ex+r,fy]],mx(2,r*.35),INK)}
   else if(mood==='happy'){line(x,[[ex-r,fy+r*.3],[ex,fy-r*.6],[ex+r,fy+r*.3]],mx(2,r*.38),INK)}
   else if(mood==='love'){x.save();x.translate(ex,fy);shape.heart(x,r*1.3,'#f03e3e');x.restore()}
   else if(mood==='dizzy'){for(const s of[-1,1])line(x,[[ex-r*.8,fy-s*r*.8],[ex+r*.8,fy+s*r*.8]],mx(2,r*.35),INK)}
   else{const R=mood==='wow'?r*1.45:r;circ(x,ex,fy,R,'#fff',mx(1.5,r*.22));circ(x,ex+S(t*1.3)*R*.25,fy+R*.1,R*.55,INK);circ(x,ex+S(t*1.3)*R*.25-R*.18,fy-R*.1,R*.18,'#fff')}
-  if(mood!=='dizzy')circ(x,fx+k*d*1.75,fy+r*1.5,r*.55,'rgba(255,107,107,.55)')}
- const my=fy+r*2;x.lineCap='round';
+  if(mood!=='dizzy'&&k&&Math.abs(k)>=1)circ(x,fx+k*d*1.75,fy+r*1.5,r*.55,'rgba(255,107,107,.55)')}
+ const my=fy+r*2/big+(big>1?r*.5:0);x.lineCap='round';
  if(mood==='open'){const o=(.35+A(S(t*7))*.9)*r*1.6;x.beginPath();x.ellipse(fx,my+r*.3,r*1.5,o,0,0,T2);fill(x,'#862e2e',mx(1.5,r*.25));x.beginPath();x.ellipse(fx,my+r*.3+o*.45,r*.8,o*.4,0,0,T2);fill(x,'#ff8787')}
  else if(mood==='wow'||mood==='sleep'){circ(x,fx,my+r*.3,r*(mood==='wow'?.75:.35),'#862e2e',mx(1.5,r*.2))}
  else{x.beginPath();x.arc(fx,my-r*.5,r*1.2,PI*.18,PI*.82);x.lineWidth=mx(2,r*.35);x.strokeStyle=INK;x.stroke()}}
@@ -761,20 +761,22 @@ const move={
 const TIP='只要放 3 個點：上面、臉、下面。特效和表情會自己加。';
 const K=(k,acts,o={})=>{const list=acts.map(a=>({n:a[0],m:a[1],mood:a[2],p:a[3],f:a[4],say:a[5]}));
  RIG.MECH[k]={j:{top:[.5,o.top??.1],face:[.5,o.face??.5],base:[.5,o.base??.92]},links:[['上','top','face'],['下','face','base']],float:o.float?1:0,acts:list.map(a=>a.n),
-  draw(x,R,a,t,img){const{J,iw:w,ih:h}=R,i=['walk','wave','jump','dance'].indexOf(a),A_=i<0?{m:o.idle||'still'}:list[i],[dx,dy,rot,sx,sy]=move[A_.m](t,w,h),L=o.legs?h*.11:0,run=A_.m==='walk'||A_.m==='dance';
+  draw(x,R,a,t,img){const{J,iw:w,ih:h}=R,i=['walk','wave','jump','dance'].indexOf(a),A_=i<0?{m:o.idle||'still'}:list[i],[dx,dy,rot,sx,sy,al=1]=move[A_.m](t,w,h),L=o.legs||o.lift?h*.11:0,run=A_.m==='walk'||A_.m==='dance';
    x.save();x.translate(w/2,h);x.scale(.8,.8);x.translate(-w/2,-h);
-   if(A_.f==='rainbow'||A_.f==='rays')fx[A_.f](x,t,w,h,J);
-   x.save();x.translate(dx,dy);if(L)legs(x,t,J,w,h,L,run);x.translate(0,-L);
+   if(A_.f==='rainbow'||A_.f==='rays'||fx[A_.f]?.back)fx[A_.f](x,t,w,h,J);
+   x.save();x.translate(dx,dy);x.globalAlpha=al;if(o.legs&&A_.m!=='roll')legs(x,t,J,w,h,L,run);x.translate(0,-L);
    x.save();const[bx,by]=A_.m==='roll'||A_.m==='spin'?J.face:J.base;x.translate(bx,by);x.rotate(rot);x.scale(A(sx)<.1?.1:sx,sy);x.translate(-bx,-by);
+   for(const n of o.always||[])if(fx[n].back)fx[n](x,t,w,h,J);
    if(o.split&&A_.p===undefined&&A_.f==='split'){const cy=J.face[1],gap=h*.09*A(S(t*4));for(const k of[-1,1]){x.save();x.beginPath();x.rect(-w,k<0?-h:cy,w*3,k<0?h+cy:h*2);x.clip();x.drawImage(img,0,k*gap);x.restore()}}else x.drawImage(img,0,0);
    if(A_.f==='bite'){const[tx,ty]=J.top,n=Math.floor(t*1.4)%4;x.globalCompositeOperation='destination-out';for(let b=0;b<n;b++){const px=tx+w*(.18+b*.12),py=ty+h*(.05+b*.09);for(let m=0;m<4;m++)circ(x,px+C(m*1.6)*w*.05,py+S(m*1.6)*h*.05,w*.085,'#000')}x.globalCompositeOperation='source-over';if(n)word(x,'啊嗚！',w*.88,h*.08,h*.11,'#e8590c')}
-   face(x,t,J,w,A_.mood||'smile',o.size||1);
-   if(A_.f&&fx[A_.f]&&!['rainbow','rays','bite'].includes(A_.f))fx[A_.f](x,t,w,h,J);
+   if(!o.noface)face(x,t,J,w,A_.mood||'smile',o.size||1,o.eyes);
+   for(const n of o.always||[])if(!fx[n].back)fx[n](x,t,w,h,J);
+   if(A_.f&&fx[A_.f]&&!['rainbow','rays','bite'].includes(A_.f)&&!fx[A_.f].back)fx[A_.f](x,t,w,h,J);
    x.restore();x.restore();
    if(A_.p)emit(x,t,w,h,J,A_.p);
    if(A_.say)word(x,A_.say,w*.14,h*.06+S(t*6)*h*.015,h*.12,'#e8590c');
    x.restore()}};
- const dot=(l,c,d)=>[l,c,d];RIG.GUIDE.T[k]={tip:o.tip||TIP,j:{top:dot('上面','#e03131','特效從這裡跑出來'),face:dot('臉','#1c7ed6','眼睛長在這裡'),base:dot('下面','#2b8a3e','站在地上的地方')}}};
+ const dot=(l,c,d)=>[l,c,d];RIG.GUIDE.T[k]={tip:o.tip||TIP,j:{top:dot('上面','#e03131','特效從這裡跑出來'),face:dot('臉','#1c7ed6',o.noface?'身體中心':'眼睛長在這裡'),base:dot('下面','#2b8a3e','站在地上的地方')}}};
 const P=(sh,mode,cols=RB,n,size)=>[sh,mode,cols,n,size],BLUE=['#4dabf7','#74c0fc'],PINK=['#f783ac','#ff6b6b'];
 /* [動作名稱,怎麼動,表情,粒子,特效,喊聲] */
 K('house',[['🚶 房子散步','walk','smile'],['💨 煙囪冒煙','still','happy',P('puff','up',['#dee2e6','#ced4da'],10,1.4)],['🦘 跳跳屋','hop','wow',null,null,'碰！'],['🎉 開派對','dance','happy',P('conf','fall',RB,30)]],{legs:1,face:.6,top:.05});
@@ -809,6 +811,70 @@ K('mailbox',[['🚶 送信','walk','smile'],['✉️ 信飛出來','wobble','wow
 K('camera',[['🚶 走路','walk','smile'],['📸 拍照','still','wow',null,'flash'],['🤸 翻滾','roll','dizzy'],['😄 笑一個','dance','happy',P('star','burst',RB,12),null,'西瓜甜不甜']],{legs:1,face:.56,size:.8});
 K('ball',[['🛞 滾來滾去','roll','happy'],['🦘 拍球','hop','wow',null,null,'咚！'],['🌀 旋轉','spin','dizzy'],['⭐ 得分','dance','love',P('star','burst',RB,20),null,'好球！']]);
 K('rock',[['🚶 慢慢走','walk','smile'],['😴 睡覺','still','sleep',null,'zzz'],['💥 裂開跳','hop','wow',P('puff','burst',['#adb5bd'],14),null,'喝！'],['🌸 頭上開花','sway','happy',null,'flower']],{legs:1,top:.08});
+RIG.LIVE={K,P,fx,move,shape,line,circ,fill,word,RB,BLUE,PINK,INK};
+})();
+
+/* 第六批：外星和太空。一樣只放 3 個點：上面、臉、下面 */
+(()=>{
+const{K,P,fx,move,shape,line,circ,fill,word,RB,BLUE,PINK,INK}=RIG.LIVE;
+const S=Math.sin,C=Math.cos,A=Math.abs,PI=Math.PI,T2=PI*2,frac=v=>v-Math.floor(v),mx=Math.max,mn=Math.min;
+const G='#69db7c',PU='#9775fa',CY='#66d9e8',Y='#ffd43b',OR='#ff922b',W='#fff';
+const back=(n,f)=>{f.back=1;fx[n]=f},front=(n,f)=>{fx[n]=f};
+const oval=(x,px,py,rx,ry,c,lw,rot=0)=>{x.beginPath();x.ellipse(px,py,rx,ry,rot,0,T2);fill(x,c,lw)};
+const tube=(x,p,w,c)=>{line(x,p,w+5,INK);line(x,p,w,c)};
+/* 一直戴在身上的裝飾 */
+front('antenna',(x,t,w,h,J)=>{const[tx,ty]=J.top;for(const k of[-1,1]){const ex=tx+k*w*.22+S(t*4+k)*w*.04,ey=ty-h*.13;tube(x,[[tx+k*w*.1,ty+h*.04],[tx+k*w*.14,ty-h*.06],[ex,ey]],w*.022,G);circ(x,ex,ey,w*.045*(1+.15*S(t*8+k)),k<0?'#ff6b6b':Y,3)}});
+const tent=(col)=>(x,t,w,h,J)=>{const[bx,by]=J.base;for(let k=-3;k<=3;k+=1.2){const p=[];for(let i=0;i<=8;i++){const u=i/8;p.push([bx+k*w*.1+k*u*w*.04+S(t*5-u*6+k)*w*.05*u,by-h*.1+u*h*.19])}tube(x,p,mx(5,w*.035),col)}};
+back('tentacle',tent(PU));back('tentaclePink',tent('#f783ac'));
+back('spikes',(x,t,w,h,J)=>{const[cx,cy]=J.face;for(let i=0;i<22;i++){const q=i*T2/22,a=w*.42,b=a+w*(.1+.04*S(t*7+i*3));line(x,[[cx+C(q)*a,cy+S(q)*a],[cx+C(q+.05*S(t*3+i))*b,cy+S(q+.05*S(t*3+i))*b]],mx(6,w*.04),INK)}});
+back('wings',(x,t,w,h,J)=>{const[cx,cy]=J.face,f=S(t*9)*.35;for(const k of[-1,1]){x.save();x.translate(cx+k*w*.25,cy);x.scale(k,1);x.rotate(-.35+f);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(w*.3,-h*.3,w*.48,-h*.16);x.quadraticCurveTo(w*.34,-h*.08,w*.4,h*.02);x.quadraticCurveTo(w*.22,0,w*.2,h*.1);x.quadraticCurveTo(w*.1,h*.03,0,h*.08);x.closePath();fill(x,'#b197fc',3);x.restore()}});
+front('helmet',(x,t,w,h,J)=>{const[fx_,fy]=J.face,r=w*.34;x.beginPath();x.arc(fx_,fy+h*.02,r,0,T2);x.fillStyle='rgba(165,216,255,.25)';x.fill();x.lineWidth=mx(4,w*.025);x.strokeStyle=INK;x.stroke();x.beginPath();x.arc(fx_,fy+h*.02,r*.8,PI*1.1,PI*1.4);x.lineWidth=mx(5,w*.03);x.strokeStyle=W;x.stroke()});
+back('ringBack',(x,t,w,h,J)=>{const[cx,cy]=J.face;x.lineWidth=w*.07;x.strokeStyle='#ffc078';x.beginPath();x.ellipse(cx,cy,w*.68,h*.14,-.2,PI,T2);x.stroke()});
+front('ringFront',(x,t,w,h,J)=>{const[cx,cy]=J.face;x.lineWidth=w*.07;x.strokeStyle='#ffc078';x.beginPath();x.ellipse(cx,cy,w*.68,h*.14,-.2,0,PI);x.stroke();const q=t*1.6,px=cx+C(q)*w*.68,py=cy+S(q)*h*.14-C(q)*w*.13;if(S(q)>0)circ(x,px,py,w*.05,CY,3)});
+back('panels',(x,t,w,h,J)=>{const[cx,cy]=J.face;line(x,[[cx-w*.55,cy],[cx+w*.55,cy]],w*.03,INK);for(const k of[-1,1]){x.save();x.translate(cx+k*w*.56,cy);x.scale(.6+.4*A(C(t*1.5)),1);x.beginPath();x.rect(-w*.14,-h*.17,w*.28,h*.34);fill(x,'#4dabf7',3);for(let i=1;i<3;i++){line(x,[[-w*.14,-h*.17+i*h*.113],[w*.14,-h*.17+i*h*.113]],2,W)}line(x,[[0,-h*.17],[0,h*.17]],2,W);x.restore()}});
+front('wheels',(x,t,w,h,J)=>{const[bx,by]=J.base;for(const k of[-1,0,1]){const px=bx+k*w*.3,r=w*.11;circ(x,px,by,r,'#495057',4);circ(x,px,by,r*.4,'#ced4da',3);line(x,[[px,by],[px+C(t*6)*r*.8,by+S(t*6)*r*.8]],3,W)}});
+/* 動作特效 */
+front('beam',(x,t,w,h,J)=>{const[bx,by]=J.base,y0=by-h*.02,y1=mn(by+h*.34,h*.995),L=y1-y0;x.globalAlpha=.55+.15*S(t*9);x.beginPath();x.moveTo(bx-w*.14,y0);x.lineTo(bx-w*.42,y1);x.lineTo(bx+w*.42,y1);x.lineTo(bx+w*.14,y0);x.closePath();fill(x,'#96f2d7');x.globalAlpha=1;const u=frac(t*.6),cx=bx+S(t*3)*w*.05,s=mn(w*.1,L*.42)*(1-u*.35),cy=y1-s*.7-u*mx(0,L-s*1.4);x.save();x.translate(cx,cy);x.rotate(S(t*5)*.3);oval(x,0,0,s,s*.65,W,3);circ(x,s*.9,-s*.4,s*.45,W,3);circ(x,-s*.3,-s*.1,s*.25,INK);x.restore()});
+back('jet',(x,t,w,h,J)=>{const[bx,by]=J.base;for(const k of[-1,1]){const s=h*.1*(1+.3*S(t*25+k));x.save();x.translate(bx+k*w*.24,by-h*.04);x.rotate(PI);shape.drop(x,s,OR);shape.drop(x,s*.55,Y);x.restore()}});
+back('portal',(x,t,w,h,J)=>{const[cx,cy]=J.face;for(let i=5;i>0;i--){x.beginPath();x.ellipse(cx,cy,w*.1*i,h*.1*i,t*2+i*.5,0,T2*.8);x.lineWidth=w*.03;x.strokeStyle=RB[i%6];x.stroke()}});
+front('suck',(x,t,w,h,J)=>{const[cx,cy]=J.face;for(let i=0;i<12;i++){const u=frac(t*.6+i*.618),q=i*2.4+u*5,d=(1-u)*w*.75;x.save();x.translate(cx+C(q)*d,cy+S(q)*d*.8);x.rotate(t*5+i);shape[['star','coin','fish','heart'][i%4]](x,w*.06*(1-u*.7),RB[i%6]);x.restore()}});
+front('spark',(x,t,w,h,J)=>{const[cx,cy]=J.face;for(let i=0;i<9;i++){const u=frac(t*1.3+i*.618),px=cx+S(i*5.3)*w*.45,py=cy+C(i*3.7)*h*.35,r=w*.07*S(u*PI);x.save();x.translate(px,py);line(x,[[-r,0],[r,0]],4,W);line(x,[[0,-r],[0,r]],4,W);circ(x,0,0,r*.3,W);x.restore()}});
+front('tongue',(x,t,w,h,J)=>{const[cx,cy]=J.face,u=A(S(t*2.5)),ex=cx+u*w*.5,ey=cy+h*.14-u*h*.3;tube(x,[[cx,cy+h*.12],[cx+u*w*.2,cy+h*.18-u*h*.05],[ex,ey]],w*.035,'#ff8787');x.save();x.translate(ex,ey);shape.star(x,w*.07,Y);x.restore()});
+front('flag',(x,t,w,h,J)=>{const[bx,by]=J.base,px=bx+w*.4,g=mn(1,frac(t*.35)*2.5),ty=by-h*.55*g;line(x,[[px,by],[px,ty]],w*.025,INK);x.beginPath();x.moveTo(px,ty);for(let i=0;i<=6;i++)x.lineTo(px+i*w*.045,ty+S(t*7+i)*h*.012);for(let i=6;i>=0;i--)x.lineTo(px+i*w*.045,ty+h*.15+S(t*7+i)*h*.012);x.closePath();fill(x,'#4dabf7',3);x.save();x.translate(px+w*.13,ty+h*.075);shape.star(x,w*.05,Y);x.restore()});
+front('lens',(x,t,w,h,J)=>{const[tx,ty]=J.top,u=frac(t*.3),c=Math.floor(t*.3)%3,px=tx+w*.14,py=ty-h*.1;circ(x,px,py,w*.2,'#1b2a5c',4);x.save();x.translate(px,py);x.rotate(t);if(c===0)shape.star(x,w*.1,Y);else if(c===1){circ(x,0,0,w*.09,OR,2);x.lineWidth=4;x.strokeStyle='#ffe066';x.beginPath();x.ellipse(0,0,w*.16,w*.045,0,0,T2);x.stroke()}else{oval(x,0,0,w*.11,w*.075,G,2);circ(x,-w*.035,-w*.015,w*.022,W);circ(x,w*.035,-w*.015,w*.022,W);circ(x,-w*.035,-w*.015,w*.01,INK);circ(x,w*.035,-w*.015,w*.01,INK)}x.restore()});
+/* 新動作：第 6 個值是透明度 */
+move.teleport=(t,w,h)=>{const u=frac(t*.8),k=Math.floor(t*.8)%3-1,v=u<.15?u/.15:u>.85?(1-u)/.15:1;return[k*w*.16,-h*.04,0,mx(.1,v),2-v,v]};
+move.stretch=(t,w,h)=>{const u=A(S(t*2.6));return[0,0,S(t*5)*.03,1-u*.25,1+u*.35]};
+move.blink=(t,w,h)=>[0,S(t*2)*h*.02,0,1,1,.25+.75*A(S(t*2))];
+move.zoom=(t,w,h)=>[C(t*2.4)*w*.22,S(t*2.4)*h*.16-h*.08,C(t*2.4)*.3,.8,.8];
+move.squish=(t,w,h)=>{const u=S(t*5);return[S(t*1.2)*w*.14,0,0,1+u*.18,1-u*.18]};
+const addK=(k,acts,o)=>{K(k,acts,{tip:'只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。',...o})};
+const ANT=['antenna'],D=(n,c)=>P(n,'burst',c,16);
+addK('slime',[['🫠 黏黏爬','squish','happy'],['🟢 噴黏液','shake','open',P('bubble','burst',[G],20,1.4),null,'噗啾！'],['💧 融成一灘','melt','dizzy',P('drop','fall',[G,'#8ce99a'],8)],['💃 果凍舞','dance','love',P('heart','up',PINK,8)]],{idle:'wobble',face:.55});
+addK('cyclops',[['🚶 走路','walk','smile'],['👁️ 大眼掃描','sway','wow',null,'waves','嗶嗶'],['🦘 跳','hop','happy'],['💃 天線舞','dance','happy',P('note','up',RB,8)]],{eyes:1,always:ANT,legs:1,face:.45});
+addK('triclops',[['🚶 走路','walk','smile'],['✨ 三眼放光','still','wow',null,'rays'],['🔮 念力飄浮','float','happy',P('star','around',RB,9)],['💃 跳舞','dance','happy',P('conf','fall',RB,26)]],{eyes:3,legs:1,face:.45,size:.85});
+addK('antennae',[['🚶 走路','walk','smile'],['📡 呼叫母星','shake','wow',null,'waves','呼叫！呼叫！'],['⚡ 放電','hop','dizzy',null,'bolt','滋滋'],['💃 跳舞','dance','happy',P('note','around',RB,7)]],{always:ANT,legs:1,face:.48});
+addK('squid',[['🐙 觸手走路','walk','smile'],['👋 八手打招呼','sway','happy',null,null,'哈囉～'],['🖤 噴星星墨汁','hop','wow',D('star',[PU,'#5f3dc4'])],['💃 扭扭舞','dance','love',P('heart','up',PINK,8)]],{always:['tentacle'],face:.45,lift:1});
+addK('nebula',[['🪼 漂呀漂','float','smile'],['🌈 變顏色','float','happy',null,'portal'],['⭐ 撒星塵','wobble','love',P('star','fall',RB,20)],['👻 隱形','blink','wow',null,null,'看不到我']],{always:['tentaclePink'],float:1,idle:'float',face:.4,lift:1});
+addK('crystal',[['🚶 走路','walk','smile'],['💎 閃閃發光','still','happy',null,'spark'],['🔷 水晶爆發','shake','wow',D('star',[CY,'#d0bfff',W]),null,'鏘！'],['🌈 折射彩虹','sway','love',null,'rainbow']],{legs:1});
+addK('fireling',[['🚶 走路','walk','smile'],['🔥 頭頂噴火','still','happy',null,'flame'],['☄️ 火球衝刺','zoom','wow',P('puff','around',[OR,Y],9),'flame','衝啊！'],['💃 營火舞','dance','happy',P('conf','up',[OR,Y,'#ff6b6b'],18)]],{legs:1,face:.55,top:.18});
+addK('iceling',[['⛸️ 溜冰','squish','happy'],['❄️ 冰風暴','shake','wow',P('snow','around',[W,CY],12,1.5),null,'呼——'],['🧊 結冰','still','dizzy',null,'spark','好冰！'],['💃 雪花舞','dance','love',P('snow','fall',[W],26)]],{legs:1});
+addK('bloom',[['🚶 走路','walk','smile'],['👅 伸舌抓星星','still','happy',null,'tongue'],['🌸 開花','sway','love',null,'flower'],['🌱 突然長大','grow','wow',null,null,'哇！']],{legs:1,face:.4,top:.1});
+addK('furball',[['🛞 毛球滾滾','roll','happy'],['🦘 彈彈跳','hop','wow',null,null,'啵嚶'],['😴 睡覺','still','sleep',null,'zzz'],['💖 撒嬌','wobble','love',P('heart','burst',PINK,12)]],{always:['spikes']});
+addK('wingbeast',[['🪽 飛來飛去','zoom','happy'],['🌬️ 搧大風','shake','wow',P('puff','burst',['#d0ebff',W],18),null,'呼呼'],['🦘 起飛','hop','smile'],['💃 空中舞','dance','love',P('star','around',RB,8)]],{always:['wings'],float:1,idle:'float'});
+addK('warper',[['🌀 瞬間移動','teleport','happy',null,null,'咻！'],['🕳️ 開傳送門','still','wow',null,'portal'],['👻 忽隱忽現','blink','smile'],['💃 跳舞','dance','happy',P('star','burst',RB,14)]],{always:ANT,legs:1});
+addK('stretchy',[['🚶 走路','walk','smile'],['📏 伸長長','stretch','wow',null,null,'伸～'],['🫓 壓扁扁','melt','dizzy',null,null,'啪嘰'],['💃 麵條舞','sway','happy',P('note','up',RB,9)]],{legs:1,face:.38});
+addK('blackhole',[['🌀 轉啊轉','spin','dizzy'],['🕳️ 大口吸','grow','open',null,'suck','咻嚕嚕'],['💨 吐出來','shake','wow',P('letter','burst',RB,20,1.4),null,'噗！'],['💫 星環舞','sway','happy',P('star','around',RB,11)]],{float:1,idle:'float'});
+addK('planetbaby',[['🪐 自轉','float','smile'],['☄️ 隕石雨','shake','wow',P('puff','fall',[OR,'#c9935a'],10,1.6),null,'哇！'],['🌙 衛星朋友','float','happy',P('coin','around',['#ffd43b'],4,1.3)],['💃 星球舞','dance','love',P('heart','up',PINK,8)]],{always:['ringBack','ringFront'],float:1,idle:'float'});
+addK('astronaut',[['🌕 月球漫步','walk','happy'],['🚀 噴射背包','float','wow',null,'jet','升空！'],['🚩 插旗子','still','love',null,'flag'],['🤸 無重力翻滾','roll','dizzy']],{always:['helmet'],legs:1,face:.3});
+addK('spacepet',[['🚶 太空散步','walk','smile'],['🚀 噴射飛行','zoom','wow',null,'jet','喵嗚～'],['🦘 低重力跳','hop','happy',null,null,'飄～'],['💃 跳舞','dance','love',P('heart','up',PINK,8)]],{always:['helmet'],legs:1,face:.35});
+addK('rover',[['🛞 開車探險','walk','smile'],['🔦 掃描地面','still','wow',null,'beam','嗶嗶'],['🪨 挖石頭','shake','dizzy',P('puff','burst',['#adb5bd','#c9935a'],18),null,'喀啦！'],['🚩 插旗子','wobble','happy',null,'flag']],{always:['wheels'],face:.45,base:.82});
+addK('station',[['🛰️ 繞軌道','zoom','smile'],['📡 傳訊號','still','happy',null,'waves','收到！'],['🌀 旋轉','spin','dizzy'],['🎉 太空派對','dance','love',P('conf','burst',RB,30)]],{always:['panels'],float:1,idle:'float',size:.8});
+addK('meteor',[['☄️ 衝過來','zoom','open',null,null,'咻——'],['🔥 燒起來','shake','wow',null,'flame'],['💥 爆開','grow','dizzy',P('puff','burst',[OR,Y,'#adb5bd'],24,1.4),null,'轟！'],['😴 睡覺','float','sleep',null,'zzz']],{float:1,idle:'float'});
+addK('telescope',[['🚶 走路','walk','smile'],['🔭 看到什麼','still','wow',null,'lens'],['⭐ 流星許願','sway','love',P('star','fall',RB,14)],['💃 跳舞','dance','happy',P('note','up',RB,8)]],{legs:1,face:.55,size:.8});
+addK('mothership',[['🛸 巡邏','float','smile'],['🐄 吸牛牛','still','wow',null,'beam','哞～'],['🌈 彩燈秀','wobble','happy',P('star','around',RB,12)],['💨 超光速','teleport','dizzy',null,null,'咻！']],{float:1,idle:'float',face:.4,size:.85,base:.68});
+const LOW={furball:.1},mk0=RIG.make;
+RIG.make=(img,type,J)=>{const R=mk0(img,type,J);if(LOW[type])R.out.height+=Math.round(R.ih*LOW[type]);return R};
 })();
 
 window.RIG=RIG;

@@ -8491,5 +8491,1293 @@
    ]
   ],
   "sample": "samples/rock.png"
+ },
+ {
+  "id": "slime",
+  "name": "史萊姆星人",
+  "emoji": "🟢",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🫠 黏黏爬",
+   "🟢 噴黏液",
+   "💧 融成一灘",
+   "💃 果凍舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.55
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/slime.png"
+ },
+ {
+  "id": "cyclops",
+  "name": "獨眼星人",
+  "emoji": "👁️",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🚶 走路",
+   "👁️ 大眼掃描",
+   "🦘 跳",
+   "💃 天線舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.45
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/cyclops.png"
+ },
+ {
+  "id": "triclops",
+  "name": "三眼星人",
+  "emoji": "🔮",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🚶 走路",
+   "✨ 三眼放光",
+   "🔮 念力飄浮",
+   "💃 跳舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.45
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/triclops.png"
+ },
+ {
+  "id": "antennae",
+  "name": "天線星人",
+  "emoji": "📡",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🚶 走路",
+   "📡 呼叫母星",
+   "⚡ 放電",
+   "💃 跳舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.48
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/antennae.png"
+ },
+ {
+  "id": "squid",
+  "name": "觸手星人",
+  "emoji": "🐙",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🐙 觸手走路",
+   "👋 八手打招呼",
+   "🖤 噴星星墨汁",
+   "💃 扭扭舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.45
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/squid.png"
+ },
+ {
+  "id": "nebula",
+  "name": "星雲水母",
+  "emoji": "🪼",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": true,
+  "canCarry": false,
+  "actions": [
+   "🪼 漂呀漂",
+   "🌈 變顏色",
+   "⭐ 撒星塵",
+   "👻 隱形"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.4
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/nebula.png"
+ },
+ {
+  "id": "crystal",
+  "name": "水晶星人",
+  "emoji": "💎",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🚶 走路",
+   "💎 閃閃發光",
+   "🔷 水晶爆發",
+   "🌈 折射彩虹"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.5
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/crystal.png"
+ },
+ {
+  "id": "fireling",
+  "name": "火焰星人",
+  "emoji": "🔥",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🚶 走路",
+   "🔥 頭頂噴火",
+   "☄️ 火球衝刺",
+   "💃 營火舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.18
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.55
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/fireling.png"
+ },
+ {
+  "id": "iceling",
+  "name": "冰晶星人",
+  "emoji": "🧊",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "⛸️ 溜冰",
+   "❄️ 冰風暴",
+   "🧊 結冰",
+   "💃 雪花舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.5
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/iceling.png"
+ },
+ {
+  "id": "bloom",
+  "name": "吃星花",
+  "emoji": "🌺",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🚶 走路",
+   "👅 伸舌抓星星",
+   "🌸 開花",
+   "🌱 突然長大"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.4
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/bloom.png"
+ },
+ {
+  "id": "furball",
+  "name": "毛球星獸",
+  "emoji": "🧶",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🛞 毛球滾滾",
+   "🦘 彈彈跳",
+   "😴 睡覺",
+   "💖 撒嬌"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.5
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/furball.png"
+ },
+ {
+  "id": "wingbeast",
+  "name": "翅膀星獸",
+  "emoji": "🪽",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": true,
+  "canCarry": false,
+  "actions": [
+   "🪽 飛來飛去",
+   "🌬️ 搧大風",
+   "🦘 起飛",
+   "💃 空中舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.5
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/wingbeast.png"
+ },
+ {
+  "id": "warper",
+  "name": "瞬移星人",
+  "emoji": "🌀",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🌀 瞬間移動",
+   "🕳️ 開傳送門",
+   "👻 忽隱忽現",
+   "💃 跳舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.5
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/warper.png"
+ },
+ {
+  "id": "stretchy",
+  "name": "伸縮星人",
+  "emoji": "📏",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🚶 走路",
+   "📏 伸長長",
+   "🫓 壓扁扁",
+   "💃 麵條舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.38
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/stretchy.png"
+ },
+ {
+  "id": "blackhole",
+  "name": "黑洞寶寶",
+  "emoji": "🕳️",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": true,
+  "canCarry": false,
+  "actions": [
+   "🌀 轉啊轉",
+   "🕳️ 大口吸",
+   "💨 吐出來",
+   "💫 星環舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.5
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/blackhole.png"
+ },
+ {
+  "id": "planetbaby",
+  "name": "星球寶寶",
+  "emoji": "🪐",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": true,
+  "canCarry": false,
+  "actions": [
+   "🪐 自轉",
+   "☄️ 隕石雨",
+   "🌙 衛星朋友",
+   "💃 星球舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.5
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/planetbaby.png"
+ },
+ {
+  "id": "astronaut",
+  "name": "太空人",
+  "emoji": "🧑‍🚀",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🌕 月球漫步",
+   "🚀 噴射背包",
+   "🚩 插旗子",
+   "🤸 無重力翻滾"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.3
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/astronaut.png"
+ },
+ {
+  "id": "spacepet",
+  "name": "太空寵物",
+  "emoji": "🐱",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🚶 太空散步",
+   "🚀 噴射飛行",
+   "🦘 低重力跳",
+   "💃 跳舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.35
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/spacepet.png"
+ },
+ {
+  "id": "rover",
+  "name": "月球車",
+  "emoji": "🤖",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": true,
+  "actions": [
+   "🛞 開車探險",
+   "🔦 掃描地面",
+   "🪨 挖石頭",
+   "🚩 插旗子"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.45
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.82
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/rover.png"
+ },
+ {
+  "id": "station",
+  "name": "太空站",
+  "emoji": "🛰️",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": true,
+  "canCarry": true,
+  "actions": [
+   "🛰️ 繞軌道",
+   "📡 傳訊號",
+   "🌀 旋轉",
+   "🎉 太空派對"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.5
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/station.png"
+ },
+ {
+  "id": "meteor",
+  "name": "隕石怪",
+  "emoji": "☄️",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": true,
+  "canCarry": false,
+  "actions": [
+   "☄️ 衝過來",
+   "🔥 燒起來",
+   "💥 爆開",
+   "😴 睡覺"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.5
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/meteor.png"
+ },
+ {
+  "id": "telescope",
+  "name": "望遠鏡",
+  "emoji": "🔭",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": false,
+  "canCarry": false,
+  "actions": [
+   "🚶 走路",
+   "🔭 看到什麼",
+   "⭐ 流星許願",
+   "💃 跳舞"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.55
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.92
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/telescope.png"
+ },
+ {
+  "id": "mothership",
+  "name": "外星母艦",
+  "emoji": "🛸",
+  "category": "外星和太空",
+  "method": "裝零件",
+  "floats": true,
+  "canCarry": true,
+  "actions": [
+   "🛸 巡邏",
+   "🐄 吸牛牛",
+   "🌈 彩燈秀",
+   "💨 超光速"
+  ],
+  "actionKeys": [
+   "walk",
+   "wave",
+   "jump",
+   "dance"
+  ],
+  "tip": "只要放 3 個點：上面、臉、下面。外星特徵和特效會自己長出來。",
+  "joints": [
+   {
+    "id": "top",
+    "label": "上面",
+    "where": "特效從這裡跑出來",
+    "x": 0.5,
+    "y": 0.1
+   },
+   {
+    "id": "face",
+    "label": "臉",
+    "where": "眼睛長在這裡",
+    "x": 0.5,
+    "y": 0.4
+   },
+   {
+    "id": "base",
+    "label": "下面",
+    "where": "站在地上的地方",
+    "x": 0.5,
+    "y": 0.68
+   }
+  ],
+  "bones": [
+   [
+    "top",
+    "face"
+   ],
+   [
+    "face",
+    "base"
+   ]
+  ],
+  "sample": "samples/mothership.png"
  }
 ]
