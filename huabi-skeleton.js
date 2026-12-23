@@ -919,6 +919,19 @@ const P={
  stopped(g,t,box,me){tinted(g,me,'#868e96',.75)}
 };
 function draw(g,key,t,box,drawSelf,u=0){g.save();(P[key]||((g,t,b,me)=>me(g)))(g,t,box,drawSelf,u);g.restore()}
-return{LIST,draw,NAME:k=>LIST.find(p=>p[0]===k)}})();
+/* 英雄裝：披風、面罩、徽章。suit={cape:顏色|null,mask:'eye'|'goggle'|'star'|null,badge:'star'|'heart'|'bolt'|'drop'|'leaf'|null,mu,mv,bu,bv}
+   mu,mv,bu,bv 是面罩和徽章在角色框裡的位置（0~1） */
+function suit(g,t,{cx,foot,w,h},s,drawSelf){const at=(u,v)=>[cx-w/2+u*w,foot-h+v*h],lw=mx(2,w*.022);g.save();
+ if(s.cape){const top=foot-h*.66,f=S(t*5)*w*.07;g.beginPath();g.moveTo(cx-w*.2,top);g.lineTo(cx+w*.2,top);g.quadraticCurveTo(cx+w*.5,foot-h*.25,cx+w*.58+f,foot-h*.03);g.quadraticCurveTo(cx,foot-h*.14+f,cx-w*.58+f,foot-h*.03);g.quadraticCurveTo(cx-w*.5,foot-h*.25,cx-w*.2,top);g.fillStyle=s.cape;g.fill();g.lineWidth=lw;g.strokeStyle=INK;g.stroke()}
+ drawSelf(g);
+ if(s.mask){const[x,y]=at(s.mu??.5,s.mv??.2),d=w*.11,r=w*.085;g.lineWidth=lw;g.strokeStyle=INK;
+  if(s.mask==='eye'){g.beginPath();g.ellipse(x,y,w*.24,r*.95,0,0,T2);g.fillStyle='#364fc7';g.fill();g.stroke();for(const k of[-1,1]){circ(g,x+k*d,y,r*.55,'#fff');circ(g,x+k*d,y,r*.28,INK)}}
+  else if(s.mask==='goggle'){line(g,[[x-w*.3,y],[x+w*.3,y]],r*.45,'#495057');for(const k of[-1,1]){circ(g,x+k*d,y,r*1.05,INK);circ(g,x+k*d,y,r*.8,'#99e9f2');circ(g,x+k*d-r*.25,y-r*.25,r*.22,'#fff')}}
+  else{for(const k of[-1,1]){star(g,x+k*d*1.15,y,r*1.5,INK);star(g,x+k*d*1.15,y,r*1.15,'#ffd43b');circ(g,x+k*d*1.15,y,r*.4,INK)}line(g,[[x-r*.5,y],[x+r*.5,y]],lw,INK)}}
+ if(s.badge){const[x,y]=at(s.bu??.5,s.bv??.55),r=w*.13;circ(g,x,y,r*1.15,INK);circ(g,x,y,r,'#fff');
+  if(s.badge==='star')star(g,x,y,r*.85,'#fab005');else if(s.badge==='heart'){g.beginPath();g.moveTo(x,y+r*.6);g.bezierCurveTo(x-r*1.1,y-r*.15,x-r*.45,y-r*.9,x,y-r*.25);g.bezierCurveTo(x+r*.45,y-r*.9,x+r*1.1,y-r*.15,x,y+r*.6);g.fillStyle='#f03e3e';g.fill()}
+  else{g.beginPath();if(s.badge==='bolt')[[.15,-.8],[-.45,.15],[0,.1],[-.15,.8],[.45,-.15],[0,-.1]].forEach(([a,b],i)=>i?g.lineTo(x+a*r,y+b*r):g.moveTo(x+a*r,y+b*r));else if(s.badge==='drop'){g.moveTo(x,y-r*.8);g.quadraticCurveTo(x+r*.8,y+r*.15,x,y+r*.65);g.quadraticCurveTo(x-r*.8,y+r*.15,x,y-r*.8)}else{g.moveTo(x-r*.6,y+r*.6);g.quadraticCurveTo(x-r*.8,y-r*.7,x+r*.65,y-r*.65);g.quadraticCurveTo(x+r*.6,y+r*.7,x-r*.6,y+r*.6)}g.closePath();g.fillStyle={bolt:'#f59f00',drop:'#1c7ed6',leaf:'#2f9e44'}[s.badge];g.fill()}}
+ g.restore()}
+return{LIST,draw,suit,NAME:k=>LIST.find(p=>p[0]===k)}})();
 
 window.RIG=RIG;
