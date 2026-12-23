@@ -9,6 +9,7 @@
 | worlds.csv / worlds.json | 世界與可以畫的種類 |
 | huabi-skeleton.js | 骨架程式，單一檔案 |
 | samples/ | 每種骨架一張去背範例圖 |
+| 超能力 | 20 種，在 huabi-skeleton.js 的 `POWER.draw(g,key,t,{cx,foot,w,h},drawSelf,cast)`，任何角色都能裝 |
 | worlds_src/ | 後來新增世界的原始檔（不含共用引擎，不能單獨執行） |
 
 ## 在新網頁使用骨架
