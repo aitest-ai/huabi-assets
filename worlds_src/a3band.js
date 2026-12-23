@@ -1,0 +1,26 @@
+//META {"id":"band","ic":"🎸","n":"畫筆樂團","feed":"喉糖","fi":"🍬","mine":"我的舞台","cls":"全班音樂會","d":"畫團員上台，點一下就發出樂器聲，也能編一段節奏。","group":"day"}
+{
+const INS={bdrum:{n:'鼓',f:[120],t:'sine',u:.5,c:'#e03131'},bgtr:{n:'吉他',f:[262,330,392,440],t:'sawtooth',u:.22,c:'#f08c00'},bkey:{n:'鍵盤',f:[523,587,659,784,880],t:'triangle',u:.78,c:'#1c7ed6'},bsing:{n:'主唱',f:[659,784,880,988],t:'sine',u:.64,c:'#e64980'}};
+const S={playing:false,step:0,acc:0,flash:0,seq:[[1,0,0,0,1,0,0,0],[0,0,1,0,0,0,1,0],[1,0,0,1,0,0,1,0],[0,1,0,0,0,1,0,0]]};
+const ORDER=['bdrum','bgtr','bkey','bsing'],idx={};
+function sound(k,x,y){const d=INS[k];idx[k]=((idx[k]||0)+1)%d.f.length;tone(d.f[idx[k]],k==='bdrum'?.2:.35,d.t,k==='bdrum'?.35:k==='bgtr'?.07:.14);S.flash=.25;if(x!==undefined)fx.push({t:['♪','♫','♬'][Math.random()*3|0],x:x+(Math.random()-.5)*30,y,a:1.2,c:d.c})}
+function bg(t,dt){const z=zone(),{W,F,H,k}=z;skyGrad(W,H,[[0,'#0d0b24'],[1,'#3b1f66']]);S.flash=Math.max(0,S.flash-dt);
+ for(let i=0;i<5;i++){const x=z.x0+z.w*(.1+i*.2),a=Math.sin(t*(S.playing?1.8:.5)+i*1.7)*.35;tx.save();tx.translate(x,0);tx.rotate(a);const g=tx.createLinearGradient(0,0,0,F);const c=['255,100,130','255,210,80','90,200,255','150,255,150','200,140,255'][i];g.addColorStop(0,'rgba('+c+',.5)');g.addColorStop(1,'rgba('+c+',0)');tx.fillStyle=g;tx.beginPath();tx.moveTo(-8,0);tx.lineTo(8,0);tx.lineTo(70*k,F);tx.lineTo(-70*k,F);tx.fill();tx.restore();B(x-12,0,24,14,4,'#495057',2.5)}
+ pill('畫筆音樂節',z.x0+z.w*.5,F-228*k,20*k,'#ffd43b');
+ for(const s of[-1,1]){const x=z.x0+z.w*(.5+s*.46);B(x-34*k,F-140*k,68*k,140*k,8,'#212529',4);for(const[yy,r]of[[-104,17],[-48,27]]){const p=S.flash>0?1.12:1;E(x,F+yy*k,r*k*p,r*k*p,'#495057',3);E(x,F+yy*k,r*.4*k*p,r*.4*k*p,'#868e96',2)}}
+ land('#7a4a2a');L(0,F+12,W,F+12,2,'#5c3b28');for(let x=0;x<W;x+=90)L(x,F+12,x-20,H,2,'#5c3b28');
+ for(let x=10,i=0;x<W;x+=34,i++){const y=H-4-Math.abs(Math.sin(t*(S.playing?7:2)+i))*(S.playing?12:4);E(x,y,14,16,'#171233',2);if(S.playing&&i%3===0)L(x,y-14,x+Math.sin(t*5+i)*10,y-34,4,['#ff6b6b','#ffe066','#69db7c'][i%3])}}
+function inst(key,x,y,k){tx.save();tx.translate(x,y);tx.scale(k,k);if(key==='bdrum'){E(0,-4,30,24,'#e03131',4);E(0,-4,18,14,'#fff',3);for(const s of[-1,1]){E(s*36,-30,18,6,'#ffd43b',3);L(s*36,-28,s*36,16,3,'#adb5bd')}}else if(key==='bgtr'){tx.rotate(-.5);E(-4,0,19,15,'#f08c00',3.5);E(12,0,13,11,'#f08c00',3.5);E(-4,0,6,6,'#5c3b28',2);B(20,-4,40,8,2,'#8a5530',2.5);B(56,-7,12,14,3,'#343a40',2)}else if(key==='bkey'){B(-42,-10,84,22,4,'#343a40',3.5);for(let i=0;i<9;i++)B(-37+i*8.4,-4,7,13,1,'#fff',1.5);L(-30,12,-20,34,4,'#868e96');L(30,12,20,34,4,'#868e96')}else{L(0,-10,0,34,4,'#868e96');E(0,-16,9,11,'#adb5bd',3);L(-12,34,12,34,5,'#868e96')}tx.restore()}
+function over(t,dt){const z=zone(),{F}=z,k=wk();
+ if(S.playing){S.acc+=dt;if(S.acc>=.26){S.acc-=.26;S.step=(S.step+1)%8;ORDER.forEach((key,r)=>{if(S.seq[r][S.step]){const l=mine('band',key);l.forEach(o=>o.jump=.6);sound(key,z.x0+z.w*INS[key].u,F-120*k)}})}}
+ ORDER.forEach((key,r)=>{const d=INS[key],l=mine('band',key),x=z.x0+z.w*d.u,lift=key==='bdrum'?34*k:0;if(lift)B(x-50*k,F-lift,100*k,lift+4,6,'#495057',3.5);
+  if(!l.length){tx.globalAlpha=.45;kid(x,F-lift+4,k,d.c);tx.globalAlpha=1}else l.slice(0,3).forEach((o,i)=>{const px=x+(i-(Math.min(l.length,3)-1)/2)*40*k,h=(o.jump>0?Math.sin(Math.min(1,o.jump)*Math.PI)*22*k:0)+(S.playing?Math.abs(Math.sin(t*7+i))*4:0),s=68*k;if(o.jump>0)o.jump-=dt*2.4;E(px,F-lift+4,s*.4,5,'rgba(0,0,0,.3)');tx.drawImage(o.img,px-s/2,F-lift-s-h+4,s,s);o.x=px;o.y=F-lift-s/2;o.w=s;o.h=s});
+  inst(key,x+(key==='bsing'?34:key==='bgtr'?8:0)*k,F-(key==='bdrum'?4:key==='bsing'?30:18)*k,k);pill(d.n,x,F+26,12,'#fff')})}
+function editor(){head('🎵 編節奏','點格子亮起來，按播放就會照順序演奏。');const g=mk('div',{css:'display:grid;grid-template-columns:52px repeat(8,1fr);gap:4px;align-items:center'},box);ORDER.forEach((key,r)=>{mk('b',{textContent:INS[key].n},g);for(let i=0;i<8;i++){const b=mk('button',{type:'button',css:'height:34px;border:2px solid '+INK+';border-radius:6px;cursor:pointer;background:'+(S.seq[r][i]?INS[key].c:'#fff')},g);b.setAttribute('aria-label',INS[key].n+' 第'+(i+1)+'拍');b.onclick=()=>{S.seq[r][i]^=1;b.style.background=S.seq[r][i]?INS[key].c:'#fff';if(S.seq[r][i])sound(key)}}});const f=mk('div',{className:'bar'},box);barBtn(f,'清空','',()=>{S.seq.forEach(a=>a.fill(0));closeDlg();editor()});mk('span',{className:'sp'},f);barBtn(f,'▶️ 播放','green',()=>{S.playing=true;closeDlg()});openDlg()}
+world('band',{ic:'🎸',n:'畫筆樂團',feed:'喉糖',food:()=>{E(0,0,8,7,'#ffa94d',2.5);E(-2,-2,2.5,2,'#fff')},
+ kinds:ORDER.map((k,i)=>({id:k,name:['🥁 鼓手','🎸 吉他手','🎹 鍵盤手','🎤 主唱'][i],beh:k,hint:'畫'+INS[k].n+'的團員。',fr:['kid','legs']})).concat([{id:'fan',name:'🌟 舞台燈球',beh:'glow',hint:'畫會發光的裝飾。',fr:['fwstar','bauble']}]),
+ size:{bdrum:68,bgtr:68,bkey:68,bsing:68},beh:{bdrum:()=>{},bgtr:()=>{},bkey:()=>{},bsing:()=>{}},
+ bg,over,sky:'linear-gradient(#0d0b24 50%,#7a4a2a 50%)',act:(x,y)=>{const z=zone(),k=wk();for(const key of ORDER)if(hit(x,y,z.x0+z.w*INS[key].u,z.F-44*k,110*k,120*k)){mine('band',key).forEach(o=>o.jump=1);sound(key,x,y-30);return true}return false},
+ hint:'點樂器或團員就會發出聲音；「編節奏」可以自己排一段。'});
+if(WW==='band'){const bar=worldBar();const b=barBtn(bar,'▶️ 播放','green',()=>{S.playing=!S.playing;b.textContent=S.playing?'⏸ 停止':'▶️ 播放'});barBtn(bar,'🎵 編節奏','blue',editor)}
+}

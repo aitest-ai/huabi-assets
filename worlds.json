@@ -1,0 +1,1734 @@
+[
+ {
+  "id": "aqua",
+  "name": "畫筆海洋世界",
+  "group": "原本",
+  "kinds": [
+   {
+    "id": "fish",
+    "name": "🐟 魚",
+    "behavior": "swim",
+    "templates": [
+     "fish",
+     "round",
+     "long"
+    ]
+   },
+   {
+    "id": "plant",
+    "name": "🌿 水草",
+    "behavior": "plant",
+    "templates": [
+     "stem",
+     "stems"
+    ]
+   },
+   {
+    "id": "drift",
+    "name": "🫧 漂浮物",
+    "behavior": "drift",
+    "templates": [
+     "dome",
+     "star"
+    ]
+   },
+   {
+    "id": "crawl",
+    "name": "🦀 海底爬行",
+    "behavior": "crawl",
+    "templates": [
+     "legs",
+     "star"
+    ]
+   },
+   {
+    "id": "turtle",
+    "name": "🐢 慢慢游",
+    "behavior": "glide",
+    "templates": [
+     "round",
+     "long"
+    ]
+   },
+   {
+    "id": "school",
+    "name": "🐠 魚群",
+    "behavior": "school",
+    "templates": [
+     "fish",
+     "round"
+    ]
+   },
+   {
+    "id": "jet",
+    "name": "🐙 噴射游",
+    "behavior": "jet",
+    "templates": [
+     "dome",
+     "star"
+    ]
+   },
+   {
+    "id": "puff",
+    "name": "🐡 鼓鼓魚",
+    "behavior": "puff",
+    "templates": [
+     "round",
+     "fish"
+    ]
+   },
+   {
+    "id": "glow",
+    "name": "✨ 發光的",
+    "behavior": "glow",
+    "templates": [
+     "dome",
+     "star"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "meadow",
+  "name": "畫筆大草原",
+  "group": "原本",
+  "kinds": [
+   {
+    "id": "walk",
+    "name": "🐕 奔跑夥伴",
+    "behavior": "run",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   },
+   {
+    "id": "hop",
+    "name": "🐇 跳跳客",
+    "behavior": "hop",
+    "templates": [
+     "rabbit",
+     "legs"
+    ]
+   },
+   {
+    "id": "plant",
+    "name": "🌻 花草",
+    "behavior": "plant",
+    "templates": [
+     "stem",
+     "stems"
+    ]
+   },
+   {
+    "id": "peck",
+    "name": "🐔 咕咕覓食",
+    "behavior": "peck",
+    "templates": [
+     "bird",
+     "round"
+    ]
+   },
+   {
+    "id": "follow",
+    "name": "🐶 貼心玩伴",
+    "behavior": "follow",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   },
+   {
+    "id": "graze",
+    "name": "🐄 草原漫步客",
+    "behavior": "graze",
+    "templates": [
+     "cow",
+     "legs"
+    ]
+   },
+   {
+    "id": "flit",
+    "name": "🐦 啾啾小鳥",
+    "behavior": "flit",
+    "templates": [
+     "bird",
+     "wings"
+    ]
+   },
+   {
+    "id": "tree",
+    "name": "🍎 果實大樹",
+    "behavior": "tree",
+    "templates": [
+     "tree",
+     "stem"
+    ]
+   },
+   {
+    "id": "fly",
+    "name": "🦋 翩翩飛舞",
+    "behavior": "fly",
+    "templates": [
+     "wings",
+     "round"
+    ]
+   },
+   {
+    "id": "visit",
+    "name": "🐝 花間訪客",
+    "behavior": "visit",
+    "templates": [
+     "bee",
+     "wings"
+    ]
+   },
+   {
+    "id": "firefly",
+    "name": "✨ 夜光精靈",
+    "behavior": "glow",
+    "templates": [
+     "round",
+     "star"
+    ]
+   },
+   {
+    "id": "cloud",
+    "name": "☁️ 天空漂流",
+    "behavior": "drift",
+    "templates": [
+     "dome",
+     "star"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "space",
+  "name": "畫筆太空",
+  "group": "原本",
+  "kinds": [
+   {
+    "id": "ship",
+    "name": "🚀 銀河旅人",
+    "behavior": "fly2",
+    "templates": [
+     "rocket",
+     "saucer"
+    ]
+   },
+   {
+    "id": "planet",
+    "name": "🪐 神秘星球",
+    "behavior": "spin",
+    "templates": [
+     "planet",
+     "round"
+    ]
+   },
+   {
+    "id": "star",
+    "name": "⭐ 閃亮星星",
+    "behavior": "twinkle",
+    "templates": [
+     "star",
+     "round"
+    ]
+   },
+   {
+    "id": "orbit",
+    "name": "🛰️ 環繞軌道",
+    "behavior": "orbit",
+    "templates": [
+     "satellite",
+     "round"
+    ]
+   },
+   {
+    "id": "comet",
+    "name": "☄️ 劃破夜空",
+    "behavior": "streak",
+    "templates": [
+     "comet",
+     "star"
+    ]
+   },
+   {
+    "id": "launch",
+    "name": "🚀 火箭升空",
+    "behavior": "launch",
+    "templates": [
+     "rocketUp",
+     "saucer"
+    ]
+   },
+   {
+    "id": "ufo",
+    "name": "🛸 能量收集員",
+    "behavior": "ufo",
+    "templates": [
+     "saucer",
+     "round"
+    ]
+   },
+   {
+    "id": "astro",
+    "name": "🧑‍🚀 太空漫步",
+    "behavior": "tumble",
+    "templates": [
+     "astro",
+     "round"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fw",
+  "name": "101 煙火秀",
+  "group": "節日",
+  "kinds": [
+   {
+    "id": "burst",
+    "name": "🎆 我的煙火",
+    "behavior": "burst",
+    "templates": [
+     "fwstar",
+     "fwheart"
+    ]
+   },
+   {
+    "id": "sky",
+    "name": "🏮 天燈",
+    "behavior": "lantern",
+    "templates": [
+     "fwheart",
+     "round"
+    ]
+   },
+   {
+    "id": "fan",
+    "name": "🧍 看煙火的人",
+    "behavior": "fan",
+    "templates": [
+     "kid",
+     "round"
+    ]
+   },
+   {
+    "id": "banner",
+    "name": "🛩️ 祝福布條",
+    "behavior": "banner",
+    "templates": [
+     "flag",
+     "long"
+    ]
+   },
+   {
+    "id": "balloon",
+    "name": "🎈 熱氣球",
+    "behavior": "balloon",
+    "templates": [
+     "round",
+     "fwstar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "xmas",
+  "name": "聖誕老人送禮物",
+  "group": "節日",
+  "kinds": [
+   {
+    "id": "gift",
+    "name": "🎁 禮物卡片",
+    "behavior": "gift",
+    "templates": [
+     "present",
+     "card"
+    ]
+   },
+   {
+    "id": "elf",
+    "name": "🧝 雪地夥伴",
+    "behavior": "follow",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "snowman",
+    "name": "⛄ 雪人",
+    "behavior": "hop",
+    "templates": [
+     "snowman",
+     "round"
+    ]
+   },
+   {
+    "id": "deer",
+    "name": "🦌 馴鹿",
+    "behavior": "run",
+    "templates": [
+     "deer",
+     "legs"
+    ]
+   },
+   {
+    "id": "orn",
+    "name": "🔔 聖誕樹吊飾",
+    "behavior": "orn",
+    "templates": [
+     "bauble",
+     "fwstar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ginger",
+  "name": "薑餅人聖誕屋",
+  "group": "節日",
+  "kinds": [
+   {
+    "id": "worker",
+    "name": "🍪 薑餅工人",
+    "behavior": "worker",
+    "templates": [
+     "ginger",
+     "kid"
+    ]
+   },
+   {
+    "id": "deco",
+    "name": "🍭 屋子裝飾",
+    "behavior": "deco",
+    "templates": [
+     "lolly",
+     "fwstar"
+    ]
+   },
+   {
+    "id": "pet",
+    "name": "🐶 糖霜寵物",
+    "behavior": "follow",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   },
+   {
+    "id": "tree",
+    "name": "🌲 糖果樹",
+    "behavior": "plant",
+    "templates": [
+     "tree",
+     "stem"
+    ]
+   },
+   {
+    "id": "snow",
+    "name": "❄️ 糖霜雪花",
+    "behavior": "drift",
+    "templates": [
+     "fwstar",
+     "round"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cny",
+  "name": "過年大街",
+  "group": "節日",
+  "kinds": [
+   {
+    "id": "lion",
+    "name": "🦁 舞獅",
+    "behavior": "lion",
+    "templates": [
+     "lionhead",
+     "round"
+    ]
+   },
+   {
+    "id": "cracker",
+    "name": "🧨 鞭炮",
+    "behavior": "cracker",
+    "templates": [
+     "fwstar",
+     "round"
+    ]
+   },
+   {
+    "id": "guest",
+    "name": "🙇 拜年的人",
+    "behavior": "guest",
+    "templates": [
+     "kid",
+     "round"
+    ]
+   },
+   {
+    "id": "red",
+    "name": "🧧 紅包圖案",
+    "behavior": "redbag",
+    "templates": [
+     "fwheart",
+     "fwstar"
+    ]
+   },
+   {
+    "id": "dou",
+    "name": "🔶 窗花",
+    "behavior": "doufang",
+    "templates": [
+     "bauble",
+     "fwheart"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lan",
+  "name": "元宵燈會",
+  "group": "節日",
+  "kinds": [
+   {
+    "id": "lamp",
+    "name": "🏮 花燈",
+    "behavior": "flamp",
+    "templates": [
+     "bauble",
+     "fwheart"
+    ]
+   },
+   {
+    "id": "kid",
+    "name": "🚶 提燈小朋友",
+    "behavior": "fkid",
+    "templates": [
+     "kid",
+     "round"
+    ]
+   },
+   {
+    "id": "cart",
+    "name": "🐰 拖拉花燈",
+    "behavior": "fcart",
+    "templates": [
+     "legs",
+     "fish"
+    ]
+   },
+   {
+    "id": "fly",
+    "name": "✨ 螢光精靈",
+    "behavior": "glow",
+    "templates": [
+     "fwstar",
+     "round"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "boat",
+  "name": "端午龍舟",
+  "group": "節日",
+  "kinds": [
+   {
+    "id": "head",
+    "name": "🐲 龍頭",
+    "behavior": "bhead",
+    "templates": [
+     "dragon",
+     "round"
+    ]
+   },
+   {
+    "id": "row",
+    "name": "🚣 划手",
+    "behavior": "brow",
+    "templates": [
+     "kid",
+     "round"
+    ]
+   },
+   {
+    "id": "zong",
+    "name": "🍙 漂流粽",
+    "behavior": "bzong",
+    "templates": [
+     "triangle",
+     "fwheart"
+    ]
+   },
+   {
+    "id": "cheer",
+    "name": "📣 加油團",
+    "behavior": "bcheer",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "moon",
+  "name": "中秋月宮",
+  "group": "節日",
+  "kinds": [
+   {
+    "id": "bunny",
+    "name": "🐰 玉兔",
+    "behavior": "mbunny",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   },
+   {
+    "id": "cake",
+    "name": "🥮 月餅花紋",
+    "behavior": "mcake",
+    "templates": [
+     "bauble",
+     "fwheart"
+    ]
+   },
+   {
+    "id": "fairy",
+    "name": "🧚 月宮仙子",
+    "behavior": "mfairy",
+    "templates": [
+     "kid",
+     "round"
+    ]
+   },
+   {
+    "id": "guest",
+    "name": "🙋 賞月的人",
+    "behavior": "mkid",
+    "templates": [
+     "kid",
+     "round"
+    ]
+   },
+   {
+    "id": "lamp",
+    "name": "🏮 兔子燈",
+    "behavior": "glow",
+    "templates": [
+     "bauble",
+     "fwstar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hal",
+  "name": "萬聖夜",
+  "group": "節日",
+  "kinds": [
+   {
+    "id": "mon",
+    "name": "👾 小怪物",
+    "behavior": "hmon",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   },
+   {
+    "id": "ghost",
+    "name": "👻 幽靈",
+    "behavior": "hghost",
+    "templates": [
+     "ghost",
+     "round"
+    ]
+   },
+   {
+    "id": "pump",
+    "name": "🎃 南瓜臉",
+    "behavior": "hpump",
+    "templates": [
+     "bauble",
+     "round"
+    ]
+   },
+   {
+    "id": "witch",
+    "name": "🧹 掃把巫師",
+    "behavior": "hwitch",
+    "templates": [
+     "kid",
+     "round"
+    ]
+   },
+   {
+    "id": "trick",
+    "name": "🍭 變裝小朋友",
+    "behavior": "hkid",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "park",
+  "name": "兒童節遊樂園",
+  "group": "節日",
+  "kinds": [
+   {
+    "id": "ride",
+    "name": "🎡 摩天輪乘客",
+    "behavior": "prider",
+    "templates": [
+     "bauble",
+     "round"
+    ]
+   },
+   {
+    "id": "coast",
+    "name": "🎢 飛車乘客",
+    "behavior": "pcoast",
+    "templates": [
+     "bauble",
+     "kid"
+    ]
+   },
+   {
+    "id": "horse",
+    "name": "🎠 旋轉木馬",
+    "behavior": "phorse",
+    "templates": [
+     "legs",
+     "fish"
+    ]
+   },
+   {
+    "id": "walk",
+    "name": "🚶 遊客",
+    "behavior": "pwalk",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "ball",
+    "name": "🎈 氣球",
+    "behavior": "glow",
+    "templates": [
+     "bauble",
+     "fwheart"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "flw",
+  "name": "母親節花店",
+  "group": "節日",
+  "kinds": [
+   {
+    "id": "flower",
+    "name": "🌸 花心圖案",
+    "behavior": "vflower",
+    "templates": [
+     "bauble",
+     "fwheart"
+    ]
+   },
+   {
+    "id": "guest",
+    "name": "🙋 客人",
+    "behavior": "vguest",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "fly",
+    "name": "🦋 蝴蝶",
+    "behavior": "glow",
+    "templates": [
+     "fwheart",
+     "fish"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tch",
+  "name": "教師節",
+  "group": "節日",
+  "kinds": [
+   {
+    "id": "teacher",
+    "name": "🧑‍🏫 老師",
+    "behavior": "kteach",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "pupil",
+    "name": "🙋 同學",
+    "behavior": "kpupil",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "deco",
+    "name": "🎈 佈置",
+    "behavior": "glow",
+    "templates": [
+     "bauble",
+     "fwheart"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "train",
+  "name": "畫筆列車",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "car",
+    "name": "🚃 車廂彩繪",
+    "behavior": "tcar",
+    "templates": [
+     "fish",
+     "round"
+    ]
+   },
+   {
+    "id": "pass",
+    "name": "🙂 乘客",
+    "behavior": "tpass",
+    "templates": [
+     "bauble",
+     "round"
+    ]
+   },
+   {
+    "id": "view",
+    "name": "🏔 沿路風景",
+    "behavior": "tview",
+    "templates": [
+     "fwstar",
+     "round"
+    ]
+   },
+   {
+    "id": "bird",
+    "name": "🎈 天上飛的",
+    "behavior": "glow",
+    "templates": [
+     "bauble",
+     "fwheart"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mkt",
+  "name": "夜市",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "dish",
+    "name": "🍱 招牌料理",
+    "behavior": "mdish",
+    "templates": [
+     "bauble",
+     "fish"
+    ]
+   },
+   {
+    "id": "guest",
+    "name": "🚶 逛夜市的人",
+    "behavior": "mwalk",
+    "templates": [
+     "kid",
+     "round"
+    ]
+   },
+   {
+    "id": "pet",
+    "name": "🐕 跟來的寵物",
+    "behavior": "mpet",
+    "templates": [
+     "legs",
+     "fish"
+    ]
+   },
+   {
+    "id": "ball",
+    "name": "🎈 氣球",
+    "behavior": "glow",
+    "templates": [
+     "bauble",
+     "fwheart"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "def",
+  "name": "怪獸守城",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "arch",
+    "name": "🏹 弓箭手",
+    "behavior": "darcher",
+    "templates": [
+     "kid",
+     "round"
+    ]
+   },
+   {
+    "id": "sword",
+    "name": "⚔️ 劍士",
+    "behavior": "dsword",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "mage",
+    "name": "🔮 法師",
+    "behavior": "dmage",
+    "templates": [
+     "kid",
+     "round"
+    ]
+   },
+   {
+    "id": "drake",
+    "name": "🐉 飛龍",
+    "behavior": "ddrake",
+    "templates": [
+     "fish",
+     "round"
+    ]
+   },
+   {
+    "id": "flag",
+    "name": "🚩 城堡旗子",
+    "behavior": "dflag",
+    "templates": [
+     "bauble",
+     "fwstar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gdn",
+  "name": "四季菜園",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "crop",
+    "name": "🍅 蔬果",
+    "behavior": "gcrop",
+    "templates": [
+     "bauble",
+     "fwheart"
+    ]
+   },
+   {
+    "id": "farmer",
+    "name": "🧑‍🌾 小農夫",
+    "behavior": "gfarm",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "scare",
+    "name": "🌾 稻草人",
+    "behavior": "gscare",
+    "templates": [
+     "bauble",
+     "round"
+    ]
+   },
+   {
+    "id": "bee",
+    "name": "🐝 蜜蜂蝴蝶",
+    "behavior": "gbee",
+    "templates": [
+     "fish",
+     "round"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tug",
+  "name": "運動會拔河",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "mate",
+    "name": "💪 隊員",
+    "behavior": "tmate",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "cheer",
+    "name": "📣 啦啦隊",
+    "behavior": "tcheer",
+    "templates": [
+     "kid",
+     "round"
+    ]
+   },
+   {
+    "id": "ball",
+    "name": "🎈 加油氣球",
+    "behavior": "glow",
+    "templates": [
+     "bauble",
+     "fwheart"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "band",
+  "name": "畫筆樂團",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "bdrum",
+    "name": "🥁 鼓手",
+    "behavior": "bdrum",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "bgtr",
+    "name": "🎸 吉他手",
+    "behavior": "bgtr",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "bkey",
+    "name": "🎹 鍵盤手",
+    "behavior": "bkey",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "bsing",
+    "name": "🎤 主唱",
+    "behavior": "bsing",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "fan",
+    "name": "🌟 舞台燈球",
+    "behavior": "glow",
+    "templates": [
+     "fwstar",
+     "bauble"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dino",
+  "name": "恐龍樂園",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "rex",
+    "name": "🦖 恐龍",
+    "behavior": "drex",
+    "templates": [
+     "legs",
+     "dragon"
+    ]
+   },
+   {
+    "id": "baby",
+    "name": "🐣 小恐龍",
+    "behavior": "dbaby",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   },
+   {
+    "id": "ptero",
+    "name": "🪽 翼龍",
+    "behavior": "dptero",
+    "templates": [
+     "fish",
+     "round"
+    ]
+   },
+   {
+    "id": "egg",
+    "name": "🥚 蛋的花紋",
+    "behavior": "degg",
+    "templates": [
+     "bauble",
+     "round"
+    ]
+   },
+   {
+    "id": "ex",
+    "name": "🤠 探險家",
+    "behavior": "dexp",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fd",
+  "name": "消防救援隊",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "truck",
+    "name": "🚒 消防車",
+    "behavior": "ftruck",
+    "templates": [
+     "fish",
+     "round"
+    ]
+   },
+   {
+    "id": "man",
+    "name": "🧑‍🚒 消防員",
+    "behavior": "fman",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "dog",
+    "name": "🐕 搜救犬",
+    "behavior": "fdog",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   },
+   {
+    "id": "heli",
+    "name": "🚁 直升機",
+    "behavior": "glow",
+    "templates": [
+     "fish",
+     "bauble"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "art",
+  "name": "畫筆美術館",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "work",
+    "name": "🖼 我的作品",
+    "behavior": "qwork",
+    "templates": [
+     "fwheart",
+     "round"
+    ]
+   },
+   {
+    "id": "vis",
+    "name": "🚶 觀眾",
+    "behavior": "qvis",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "guard",
+    "name": "🐈 館貓",
+    "behavior": "qcat",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "glo",
+  "name": "螢火蟲森林",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "fly",
+    "name": "✨ 螢火蟲",
+    "behavior": "gfly",
+    "templates": [
+     "fish",
+     "round"
+    ]
+   },
+   {
+    "id": "frog",
+    "name": "🐸 青蛙",
+    "behavior": "gfrog",
+    "templates": [
+     "round",
+     "legs"
+    ]
+   },
+   {
+    "id": "owl",
+    "name": "🦉 貓頭鷹",
+    "behavior": "gowl",
+    "templates": [
+     "round",
+     "bauble"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ice",
+  "name": "冰淇淋車",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "scoop",
+    "name": "🍓 口味圖案",
+    "behavior": "iscoop",
+    "templates": [
+     "bauble",
+     "round"
+    ]
+   },
+   {
+    "id": "guest",
+    "name": "🙋 客人",
+    "behavior": "iguest",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "bird",
+    "name": "🐦 小鳥",
+    "behavior": "glow",
+    "templates": [
+     "fish",
+     "round"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "snow",
+  "name": "雪人公園",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "deco",
+    "name": "🧵 雪人裝飾",
+    "behavior": "sdeco",
+    "templates": [
+     "bauble",
+     "fwstar"
+    ]
+   },
+   {
+    "id": "kid",
+    "name": "🧒 玩雪的人",
+    "behavior": "skid",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "peng",
+    "name": "🐧 企鵝",
+    "behavior": "skid",
+    "templates": [
+     "round",
+     "legs"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "camp",
+  "name": "星空露營",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "camper",
+    "name": "🧒 露營的人",
+    "behavior": "ckid",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "animal",
+    "name": "🦝 夜裡的動物",
+    "behavior": "ckid",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   },
+   {
+    "id": "ufo",
+    "name": "🛸 天上的東西",
+    "behavior": "glow",
+    "templates": [
+     "fwstar",
+     "bauble"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bfy",
+  "name": "蝴蝶園",
+  "group": "平常",
+  "kinds": [
+   {
+    "id": "wing",
+    "name": "🎨 翅膀花紋",
+    "behavior": "ufly",
+    "templates": [
+     "bauble",
+     "fwheart"
+    ]
+   },
+   {
+    "id": "bee",
+    "name": "🐝 蜜蜂",
+    "behavior": "glow",
+    "templates": [
+     "fish",
+     "round"
+    ]
+   },
+   {
+    "id": "snail",
+    "name": "🐌 花園鄰居",
+    "behavior": "usnail",
+    "templates": [
+     "round",
+     "legs"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "road",
+  "name": "交通小鎮",
+  "group": "學習",
+  "kinds": [
+   {
+    "id": "car",
+    "name": "🚗 車子",
+    "behavior": "rcar",
+    "templates": [
+     "fish",
+     "round"
+    ]
+   },
+   {
+    "id": "man",
+    "name": "🚶 行人",
+    "behavior": "rman",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "sky",
+    "name": "🚁 天上飛的",
+    "behavior": "glow",
+    "templates": [
+     "fish",
+     "bauble"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eco",
+  "name": "淨灘回收",
+  "group": "學習",
+  "kinds": [
+   {
+    "id": "vol",
+    "name": "🧤 淨灘志工",
+    "behavior": "evol",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "crab",
+    "name": "🦀 海灘動物",
+    "behavior": "ecrab",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   },
+   {
+    "id": "bird",
+    "name": "🕊 海鳥",
+    "behavior": "glow",
+    "templates": [
+     "fish",
+     "round"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wx",
+  "name": "天氣實驗室",
+  "group": "學習",
+  "kinds": [
+   {
+    "id": "man",
+    "name": "🚶 小朋友",
+    "behavior": "xman",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "frog",
+    "name": "🐸 雨天朋友",
+    "behavior": "xfrog",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   },
+   {
+    "id": "kite",
+    "name": "🪁 風箏",
+    "behavior": "xkite",
+    "templates": [
+     "fwstar",
+     "bauble"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bkf",
+  "name": "早餐店",
+  "group": "學習",
+  "kinds": [
+   {
+    "id": "chef",
+    "name": "👨‍🍳 店員",
+    "behavior": "kchef",
+    "templates": [
+     "kid",
+     "round"
+    ]
+   },
+   {
+    "id": "guest",
+    "name": "🚶 路人",
+    "behavior": "kwalk",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "cat",
+    "name": "🐈 店貓",
+    "behavior": "kcat",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bot",
+  "name": "指令機器人",
+  "group": "學習",
+  "kinds": [
+   {
+    "id": "bot",
+    "name": "🤖 機器人",
+    "behavior": "zbot",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "ball",
+    "name": "🛰 小衛星",
+    "behavior": "glow",
+    "templates": [
+     "bauble",
+     "fwstar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vet",
+  "name": "動物醫院",
+  "group": "學習",
+  "kinds": [
+   {
+    "id": "pet",
+    "name": "🐶 小動物",
+    "behavior": "ppet",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   },
+   {
+    "id": "friend",
+    "name": "🙋 探病的人",
+    "behavior": "pfriend",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "ball",
+    "name": "🎈 氣球",
+    "behavior": "glow",
+    "templates": [
+     "bauble",
+     "fwheart"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "post",
+  "name": "郵差送信",
+  "group": "學習",
+  "kinds": [
+   {
+    "id": "man",
+    "name": "🚴 郵差",
+    "behavior": "mail",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "pet",
+    "name": "🐕 街上的狗",
+    "behavior": "mdog",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   },
+   {
+    "id": "bird",
+    "name": "🕊 信鴿",
+    "behavior": "glow",
+    "templates": [
+     "fish",
+     "fwheart"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eq",
+  "name": "防災小隊",
+  "group": "學習",
+  "kinds": [
+   {
+    "id": "me",
+    "name": "🙋 我自己",
+    "behavior": "ekid",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "mate",
+    "name": "🧑‍🤝‍🧑 同學",
+    "behavior": "emate",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "dog",
+    "name": "🐕 搜救犬",
+    "behavior": "emate",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pz",
+  "name": "分數披薩店",
+  "group": "學習",
+  "kinds": [
+   {
+    "id": "top",
+    "name": "🍄 配料",
+    "behavior": "zfood",
+    "templates": [
+     "bauble",
+     "round"
+    ]
+   },
+   {
+    "id": "guest",
+    "name": "🙋 客人",
+    "behavior": "zguest",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "sign",
+    "name": "🎈 招牌",
+    "behavior": "glow",
+    "templates": [
+     "fwstar",
+     "fwheart"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "clk",
+  "name": "時鐘小鎮",
+  "group": "學習",
+  "kinds": [
+   {
+    "id": "folk",
+    "name": "🚶 鎮上的人",
+    "behavior": "tfolk",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "pet",
+    "name": "🐓 公雞",
+    "behavior": "tfolk",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   },
+   {
+    "id": "sky",
+    "name": "🕊 天上的朋友",
+    "behavior": "glow",
+    "templates": [
+     "fish",
+     "bauble"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lib",
+  "name": "班級圖書館",
+  "group": "學習",
+  "kinds": [
+   {
+    "id": "cover",
+    "name": "📕 書的封面",
+    "behavior": "ocover",
+    "templates": [
+     "bauble",
+     "fwstar"
+    ]
+   },
+   {
+    "id": "reader",
+    "name": "🧒 小讀者",
+    "behavior": "oread",
+    "templates": [
+     "kid",
+     "legs"
+    ]
+   },
+   {
+    "id": "cat",
+    "name": "🐈 圖書館貓",
+    "behavior": "oread",
+    "templates": [
+     "legs",
+     "round"
+    ]
+   }
+  ]
+ }
+]
